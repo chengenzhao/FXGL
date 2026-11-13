@@ -391,7 +391,19 @@ public class Entity implements Animatable, Copyable<Entity> {
         if (checkRequirementsMet(component.getClass())) {
             addComponentNoChecks(component);
         }
+    }
 
+    /**
+     * Adds given components to this entity.
+     *
+     * @param components the components
+     * @throws IllegalArgumentException if a component with same type already registered
+     * @throws IllegalStateException if components required by the given component are missing
+     */
+    public final void addComponents(Component... components) {
+        for(var component:components){
+            addComponent(component);
+        }
     }
 
     private void addComponentNoChecks(Component component) {
